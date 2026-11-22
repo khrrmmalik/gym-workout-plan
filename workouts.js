@@ -1,0 +1,90 @@
+// ===================================================================
+// workouts.js - ALL workout data lives here. Edit freely.
+//
+// Each exercise looks like this:
+//   { name: "Leg Press", sets: "3x12", rest: "90s", query: "leg press form beginner" }
+//
+// TO ADD A DIRECT YOUTUBE VIDEO LINK, add a "video" field:
+//   { name: "Leg Press", sets: "3x12", rest: "90s", query: "leg press form beginner",
+//     video: "https://www.youtube.com/watch?v=XXXXXXXXXXX" },
+// If "video" is missing, the button opens a YouTube search for "query".
+//
+// Keys are weekdays. Order of exercises matters for saved checkmarks,
+// so after re-ordering/adding exercises, checkmarks for that week may shift.
+// ===================================================================
+const WORKOUTS = {
+  monday: {
+    title: "UPPER BODY A (Chest, Shoulders & Triceps)",
+    exercises: [
+      { name: "Chest Press Machine", sets: "3x10", rest: "90s", query: "chest press machine form beginner" },
+      { name: "Dumbbell Shoulder Press", sets: "3x10", rest: "90s", query: "dumbbell shoulder press form beginner" },
+      { name: "Lat Pulldown", sets: "3x12", rest: "90s", query: "lat pulldown form beginner" },
+      { name: "Dumbbell Lateral Raises", sets: "3x15", rest: "60s", query: "dumbbell lateral raise form" },
+      { name: "Triceps Cable Pushdown", sets: "3x12", rest: "60s", query: "triceps cable pushdown form" },
+      { name: "Overhead Triceps Extension", sets: "2x12", rest: "60s", query: "overhead triceps extension dumbbell form" }
+    ]
+  },
+  tuesday: {
+    title: "LOWER BODY A",
+    exercises: [
+      { name: "Leg Press", sets: "3x12", rest: "90s", query: "leg press form beginner" },
+      { name: "Dumbbell Romanian Deadlift", sets: "3x10", rest: "90s", query: "dumbbell romanian deadlift form beginner" },
+      { name: "Leg Extension", sets: "3x12", rest: "60s", query: "leg extension machine form" },
+      { name: "Seated Leg Curl", sets: "3x12", rest: "60s", query: "seated leg curl machine form" },
+      { name: "Standing Calf Raise", sets: "3x15", rest: "60s", query: "standing calf raise form" },
+      { name: "Plank", sets: "3x30 sec", rest: "45s", query: "plank proper form beginner" }
+    ]
+  },
+  wednesday: {
+    title: "UPPER BODY B (Back, Chest, Biceps)",
+    exercises: [
+      { name: "Incline Dumbbell Press", sets: "3x10", rest: "90s", query: "incline dumbbell press form beginner" },
+      { name: "Seated Cable Row", sets: "3x12", rest: "90s", query: "seated cable row form beginner" },
+      { name: "Machine Shoulder Press", sets: "3x10", rest: "90s", query: "machine shoulder press form" },
+      { name: "Face Pull", sets: "3x15", rest: "60s", query: "cable face pull form" },
+      { name: "Dumbbell Bicep Curl", sets: "3x12", rest: "60s", query: "dumbbell bicep curl form" },
+      { name: "Hammer Curl", sets: "2x12", rest: "60s", query: "hammer curl form" }
+    ]
+  },
+  thursday: {
+    title: "LOWER BODY B",
+    exercises: [
+      { name: "Goblet Squat", sets: "3x12", rest: "90s", query: "goblet squat form beginner" },
+      { name: "Hip Thrust", sets: "3x10", rest: "90s", query: "hip thrust form beginner" },
+      { name: "Walking Lunges", sets: "3x10 per leg", rest: "90s", query: "dumbbell walking lunge form" },
+      { name: "Seated Calf Raise", sets: "3x15", rest: "60s", query: "seated calf raise form" },
+      { name: "Cable Crunch", sets: "3x15", rest: "60s", query: "cable crunch form" }
+    ]
+  },
+  friday: {
+    title: "UPPER BODY C (Shoulders & Arms Priority)",
+    exercises: [
+      { name: "Dumbbell Lateral Raises", sets: "4x15", rest: "60s", query: "dumbbell lateral raise form" },
+      { name: "Seated Dumbbell Shoulder Press", sets: "3x10", rest: "90s", query: "seated dumbbell shoulder press form" },
+      { name: "Rear Delt Fly", sets: "3x15", rest: "60s", query: "rear delt fly form" },
+      { name: "EZ-Bar Curl", sets: "3x12", rest: "60s", query: "ez bar curl form" },
+      { name: "Triceps Rope Pushdown", sets: "3x12", rest: "60s", query: "triceps rope pushdown form" },
+      { name: "Incline Dumbbell Curl", sets: "2x12", rest: "60s", query: "incline dumbbell curl form" }
+    ]
+  },
+  saturday: {
+    title: "LOWER BODY C",
+    exercises: [
+      { name: "Smith Machine Squat", sets: "3x10", rest: "90s", query: "smith machine squat form beginner" },
+      { name: "Lying Leg Curl", sets: "3x12", rest: "60s", query: "lying leg curl form" },
+      { name: "Bulgarian Split Squat", sets: "2x10 per leg", rest: "90s", query: "bulgarian split squat form beginner" },
+      { name: "Standing Calf Raise", sets: "3x15", rest: "60s", query: "standing calf raise form" },
+      { name: "Hanging Knee Raise", sets: "3x12", rest: "60s", query: "hanging knee raise form" }
+    ]
+  },
+  sunday: {
+    title: "RECOVERY",
+    recovery: true, // recovery day: plain tip list, no videos or checkboxes
+    tips: [
+      "Optional walk, 30–45 min easy pace",
+      "Stretch 10 min: hips, hamstrings, shoulders",
+      "Drink water, sleep 7+ hours",
+      "No lifting today"
+    ]
+  }
+};

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Gym Workout Plan</title>
+  <meta name="theme-color" content="#121212">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>MY GYM WORKOUT PLAN – 12 WEEKS</h1>
+    <p id="weekText" class="week"></p>
+    <label class="start">
+      Start date
+      <input type="date" id="startDate">
+    </label>
+  </header>
+
+  <!-- Day tabs are built by app.js -->
+  <nav id="tabs" aria-label="Days of the week"></nav>
+
+  <main>
+    <h2 id="dayTitle"></h2>
+    <div id="progressWrap">
+      <p id="progressText"></p>
+      <div class="bar"><div id="progressFill"></div></div>
+    </div>
+    <div id="list"></div>
+  </main>
+
+  <script src="workouts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
