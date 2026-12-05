@@ -17,6 +17,8 @@ const WORKOUTS = {
     title: "UPPER BODY A (Chest, Shoulders & Triceps)",
     exercises: [
       { name: "Chest Press Machine", sets: "3x10", rest: "90s", query: "chest press machine form beginner" },
+      { name: "Pec Deck Fly", sets: "3x12", rest: "60s", query: "pec deck fly machine form" },
+      { name: "Push-Ups", sets: "3x10", rest: "60s", query: "push up proper form beginner" },
       { name: "Dumbbell Shoulder Press", sets: "3x10", rest: "90s", query: "dumbbell shoulder press form beginner" },
       { name: "Lat Pulldown", sets: "3x12", rest: "90s", query: "lat pulldown form beginner" },
       { name: "Dumbbell Lateral Raises", sets: "3x15", rest: "60s", query: "dumbbell lateral raise form" },
@@ -39,6 +41,8 @@ const WORKOUTS = {
     title: "UPPER BODY B (Back, Chest, Biceps)",
     exercises: [
       { name: "Incline Dumbbell Press", sets: "3x10", rest: "90s", query: "incline dumbbell press form beginner" },
+      { name: "Flat Dumbbell Bench Press", sets: "3x10", rest: "90s", query: "flat dumbbell bench press form beginner" },
+      { name: "Cable Chest Fly", sets: "3x12", rest: "60s", query: "cable chest fly form" },
       { name: "Seated Cable Row", sets: "3x12", rest: "90s", query: "seated cable row form beginner" },
       { name: "Machine Shoulder Press", sets: "3x10", rest: "90s", query: "machine shoulder press form" },
       { name: "Face Pull", sets: "3x15", rest: "60s", query: "cable face pull form" },
@@ -64,7 +68,8 @@ const WORKOUTS = {
       { name: "Rear Delt Fly", sets: "3x15", rest: "60s", query: "rear delt fly form" },
       { name: "EZ-Bar Curl", sets: "3x12", rest: "60s", query: "ez bar curl form" },
       { name: "Triceps Rope Pushdown", sets: "3x12", rest: "60s", query: "triceps rope pushdown form" },
-      { name: "Incline Dumbbell Curl", sets: "2x12", rest: "60s", query: "incline dumbbell curl form" }
+      { name: "Incline Dumbbell Curl", sets: "2x12", rest: "60s", query: "incline dumbbell curl form" },
+      { name: "Push-Ups", sets: "2x10", rest: "60s", query: "push up proper form beginner" }
     ]
   },
   saturday: {
