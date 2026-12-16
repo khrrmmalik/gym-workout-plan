@@ -38,7 +38,7 @@ const WORKOUTS = {
     ]
   },
   wednesday: {
-    title: "UPPER BODY B (Back, Chest, Biceps)",
+    title: "UPPER BODY B (Back, Chest, Biceps & Forearms)",
     exercises: [
       { name: "Incline Dumbbell Press", sets: "3x10", rest: "90s", query: "incline dumbbell press form beginner" },
       { name: "Flat Dumbbell Bench Press", sets: "3x10", rest: "90s", query: "flat dumbbell bench press form beginner" },
@@ -47,7 +47,9 @@ const WORKOUTS = {
       { name: "Machine Shoulder Press", sets: "3x10", rest: "90s", query: "machine shoulder press form" },
       { name: "Face Pull", sets: "3x15", rest: "60s", query: "cable face pull form" },
       { name: "Dumbbell Bicep Curl", sets: "3x12", rest: "60s", query: "dumbbell bicep curl form" },
-      { name: "Hammer Curl", sets: "2x12", rest: "60s", query: "hammer curl form" }
+      { name: "Hammer Curl", sets: "2x12", rest: "60s", query: "hammer curl form" },
+      { name: "Dumbbell Wrist Curl", sets: "3x15", rest: "45s", query: "dumbbell wrist curl proper form" },
+      { name: "Reverse EZ-Bar Curl", sets: "3x12", rest: "60s", query: "reverse ez bar curl forearm form" }
     ]
   },
   thursday: {
@@ -61,7 +63,7 @@ const WORKOUTS = {
     ]
   },
   friday: {
-    title: "UPPER BODY C (Shoulders & Arms Priority)",
+    title: "UPPER BODY C (Shoulders, Arms & Forearms)",
     exercises: [
       { name: "Dumbbell Lateral Raises", sets: "4x15", rest: "60s", query: "dumbbell lateral raise form" },
       { name: "Seated Dumbbell Shoulder Press", sets: "3x10", rest: "90s", query: "seated dumbbell shoulder press form" },
@@ -69,7 +71,9 @@ const WORKOUTS = {
       { name: "EZ-Bar Curl", sets: "3x12", rest: "60s", query: "ez bar curl form" },
       { name: "Triceps Rope Pushdown", sets: "3x12", rest: "60s", query: "triceps rope pushdown form" },
       { name: "Incline Dumbbell Curl", sets: "2x12", rest: "60s", query: "incline dumbbell curl form" },
-      { name: "Push-Ups", sets: "2x10", rest: "60s", query: "push up proper form beginner" }
+      { name: "Push-Ups", sets: "2x10", rest: "60s", query: "push up proper form beginner" },
+      { name: "Reverse Dumbbell Wrist Curl", sets: "3x15", rest: "45s", query: "reverse dumbbell wrist curl form" },
+      { name: "Dead Hang", sets: "3x30 sec", rest: "60s", query: "dead hang bar grip form beginner" }
     ]
   },
   saturday: {
