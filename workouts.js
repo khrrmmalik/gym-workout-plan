@@ -24,7 +24,9 @@ const WORKOUTS = {
       { name: "Dumbbell Lateral Raises", sets: "3x15", rest: "60s", query: "dumbbell lateral raise form" },
       { name: "Triceps Cable Pushdown", sets: "3x12", rest: "60s", query: "triceps cable pushdown form" },
       { name: "Overhead Triceps Extension", sets: "2x12", rest: "60s", query: "overhead triceps extension dumbbell form" },
-      { name: "Cardio: Treadmill Incline Walk", sets: "45 min", rest: "6-10% incline", query: "treadmill incline walk fat loss form" }
+      { name: "Cardio: Treadmill Incline Walk", sets: "15 min", rest: "6-10% incline", query: "treadmill incline walk fat loss form" },
+      { name: "Cardio: Elliptical", sets: "15 min", rest: "Steady Pace", query: "elliptical machine proper form beginner" },
+      { name: "Cardio: Stationary Bike", sets: "15 min", rest: "Easy-Moderate", query: "stationary bike proper posture beginner" }
     ]
   },
   tuesday: {
@@ -36,7 +38,9 @@ const WORKOUTS = {
       { name: "Seated Leg Curl", sets: "3x12", rest: "60s", query: "seated leg curl machine form" },
       { name: "Standing Calf Raise", sets: "3x15", rest: "60s", query: "standing calf raise form" },
       { name: "Plank", sets: "3x30 sec", rest: "45s", query: "plank proper form beginner" },
-      { name: "Cardio: Stationary Bike", sets: "45 min", rest: "Easy-Moderate", query: "stationary bike proper posture beginner" }
+      { name: "Cardio: Stationary Bike", sets: "15 min", rest: "Easy-Moderate", query: "stationary bike proper posture beginner" },
+      { name: "Cardio: Elliptical", sets: "15 min", rest: "Low Impact", query: "elliptical machine proper form beginner" },
+      { name: "Cardio: Treadmill Walk", sets: "15 min", rest: "4-6% incline", query: "treadmill incline walk form beginner" }
     ]
   },
   wednesday: {
@@ -52,7 +56,9 @@ const WORKOUTS = {
       { name: "Hammer Curl", sets: "2x12", rest: "60s", query: "hammer curl form" },
       { name: "Dumbbell Wrist Curl", sets: "3x15", rest: "45s", query: "dumbbell wrist curl proper form" },
       { name: "Reverse EZ-Bar Curl", sets: "3x12", rest: "60s", query: "reverse ez bar curl forearm form" },
-      { name: "Cardio: Elliptical", sets: "45 min", rest: "Steady Pace", query: "elliptical machine proper form beginner" }
+      { name: "Cardio: Elliptical", sets: "15 min", rest: "Steady Pace", query: "elliptical machine proper form beginner" },
+      { name: "Cardio: Treadmill Incline Walk", sets: "15 min", rest: "6-10% incline", query: "treadmill incline walk fat loss form" },
+      { name: "Cardio: Stationary Bike", sets: "15 min", rest: "Easy Recovery", query: "stationary bike low impact workout" }
     ]
   },
   thursday: {
@@ -63,7 +69,9 @@ const WORKOUTS = {
       { name: "Walking Lunges", sets: "3x10 per leg", rest: "90s", query: "dumbbell walking lunge form" },
       { name: "Seated Calf Raise", sets: "3x15", rest: "60s", query: "seated calf raise form" },
       { name: "Cable Crunch", sets: "3x15", rest: "60s", query: "cable crunch form" },
-      { name: "Cardio: Stationary Bike", sets: "45 min", rest: "Easy Recovery", query: "stationary bike low impact workout" }
+      { name: "Cardio: Stationary Bike", sets: "15 min", rest: "Easy Recovery", query: "stationary bike low impact workout" },
+      { name: "Cardio: Elliptical", sets: "15 min", rest: "Low Impact", query: "elliptical machine proper form beginner" },
+      { name: "Cardio: Treadmill Walk", sets: "15 min", rest: "4-6% incline", query: "treadmill incline walk form beginner" }
     ]
   },
   friday: {
@@ -78,7 +86,9 @@ const WORKOUTS = {
       { name: "Push-Ups", sets: "2x10", rest: "60s", query: "push up proper form beginner" },
       { name: "Reverse Dumbbell Wrist Curl", sets: "3x15", rest: "45s", query: "reverse dumbbell wrist curl form" },
       { name: "Dead Hang", sets: "3x30 sec", rest: "60s", query: "dead hang bar grip form beginner" },
-      { name: "Cardio: Treadmill Incline Walk", sets: "45 min", rest: "6-10% incline", query: "treadmill incline walk fat loss form" }
+      { name: "Cardio: Treadmill Incline Walk", sets: "15 min", rest: "6-10% incline", query: "treadmill incline walk fat loss form" },
+      { name: "Cardio: Elliptical", sets: "15 min", rest: "Steady Pace", query: "elliptical machine proper form beginner" },
+      { name: "Cardio: Stationary Bike", sets: "15 min", rest: "Easy-Moderate", query: "stationary bike proper posture beginner" }
     ]
   },
   saturday: {
@@ -89,14 +99,16 @@ const WORKOUTS = {
       { name: "Bulgarian Split Squat", sets: "2x10 per leg", rest: "90s", query: "bulgarian split squat form beginner" },
       { name: "Standing Calf Raise", sets: "3x15", rest: "60s", query: "standing calf raise form" },
       { name: "Hanging Knee Raise", sets: "3x12", rest: "60s", query: "hanging knee raise form" },
-      { name: "Cardio: Elliptical", sets: "45 min", rest: "Low Impact", query: "elliptical machine proper form beginner" }
+      { name: "Cardio: Elliptical", sets: "15 min", rest: "Low Impact", query: "elliptical machine proper form beginner" },
+      { name: "Cardio: Stationary Bike", sets: "15 min", rest: "Easy Recovery", query: "stationary bike low impact workout" },
+      { name: "Cardio: Treadmill Walk", sets: "15 min", rest: "4-6% incline", query: "treadmill incline walk form beginner" }
     ]
   },
   sunday: {
     title: "RECOVERY & CARDIO",
     recovery: true, // recovery day: plain tip list, no videos or checkboxes
     tips: [
-      "Cardio: 45 min easy pace on Treadmill, Elliptical, or Stationary Bike (replaces outdoor walk)",
+      "Cardio (45 min total — max 20 min per machine): 15 min Treadmill + 15 min Elliptical + 15 min Stationary Bike",
       "Keep intensity light (Zone 2 — you should be able to hold a conversation)",
       "Stretch 10 min: hips, hamstrings, shoulders",
       "Drink plenty of water, sleep 7+ hours",
