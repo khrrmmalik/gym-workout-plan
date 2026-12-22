@@ -1,6 +1,6 @@
 // sw.js - caches site files so the app works offline.
-// IMPORTANT: change CACHE_VERSION whenever you edit any file, so phones update.
-var CACHE_VERSION = "gym-v6";
+// Bump CACHE_VERSION whenever you edit files to force an immediate cache refresh.
+var CACHE_VERSION = "gym-v7";
 var FILES = ["./", "index.html", "style.css", "app.js", "workouts.js", "manifest.json",
              "icons/icon-192.png", "icons/icon-512.png"];
 
@@ -19,8 +19,18 @@ self.addEventListener("activate", function (e) {
   );
 });
 
-// Cache first, fall back to network
+// Network first, fall back to cache
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
-  e.respondWith(caches.match(e.request).then(function (hit) { return hit || fetch(e.request); }));
+  e.respondWith(
+    fetch(e.request)
+      .then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE_VERSION).then(function (c) { c.put(e.request, copy); });
+        return res;
+      })
+      .catch(function () {
+        return caches.match(e.request);
+      })
+  );
 });
