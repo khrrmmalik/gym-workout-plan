@@ -1,6 +1,6 @@
 // sw.js - caches site files so the app works offline.
 // IMPORTANT: change CACHE_VERSION whenever you edit any file, so phones update.
-var CACHE_VERSION = "gym-v5";
+var CACHE_VERSION = "gym-v6";
 var FILES = ["./", "index.html", "style.css", "app.js", "workouts.js", "manifest.json",
              "icons/icon-192.png", "icons/icon-512.png"];
 
