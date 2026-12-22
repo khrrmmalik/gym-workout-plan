@@ -1,36 +1,106 @@
-// sw.js - caches site files so the app works offline.
-// Bump CACHE_VERSION whenever you edit files to force an immediate cache refresh.
-var CACHE_VERSION = "gym-v3";
-var FILES = ["./", "index.html", "style.css", "app.js", "workouts.js", "manifest.json",
-             "icons/icon-192.png", "icons/icon-512.png"];
-
-self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE_VERSION).then(function (c) { return c.addAll(FILES); }));
-  self.skipWaiting();
-});
-
-// Delete old caches
-self.addEventListener("activate", function (e) {
-  e.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE_VERSION; })
-                             .map(function (k) { return caches.delete(k); }));
-    }).then(function () { return self.clients.claim(); })
-  );
-});
-
-// Network first, fall back to cache (so GitHub updates show up automatically while staying offline-ready)
-self.addEventListener("fetch", function (e) {
-  if (e.request.method !== "GET") return;
-  e.respondWith(
-    fetch(e.request)
-      .then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE_VERSION).then(function (c) { c.put(e.request, copy); });
-        return res;
-      })
-      .catch(function () {
-        return caches.match(e.request);
-      })
-  );
-});
+// ===================================================================
+// workouts.js - ALL workout data lives here. Edit freely.
+//
+// Each exercise looks like this:
+//   { name: "Leg Press", sets: "3x12", rest: "90s", query: "leg press form beginner" }
+//
+// TO ADD A DIRECT YOUTUBE VIDEO LINK, add a "video" field:
+//   { name: "Leg Press", sets: "3x12", rest: "90s", query: "leg press form beginner",
+//     video: "https://www.youtube.com/watch?v=XXXXXXXXXXX" },
+// If "video" is missing, the button opens a YouTube search for "query".
+//
+// Keys are weekdays. Order of exercises matters for saved checkmarks,
+// so after re-ordering/adding exercises, checkmarks for that week may shift.
+// ===================================================================
+const WORKOUTS = {
+  monday: {
+    title: "UPPER BODY A (Chest, Shoulders, Triceps & Cardio)",
+    exercises: [
+      { name: "Chest Press Machine", sets: "3x10", rest: "90s", query: "chest press machine form beginner" },
+      { name: "Pec Deck Fly", sets: "3x12", rest: "60s", query: "pec deck fly machine form" },
+      { name: "Push-Ups", sets: "3x10", rest: "60s", query: "push up proper form beginner" },
+      { name: "Dumbbell Shoulder Press", sets: "3x10", rest: "90s", query: "dumbbell shoulder press form beginner" },
+      { name: "Lat Pulldown", sets: "3x12", rest: "90s", query: "lat pulldown form beginner" },
+      { name: "Dumbbell Lateral Raises", sets: "3x15", rest: "60s", query: "dumbbell lateral raise form" },
+      { name: "Triceps Cable Pushdown", sets: "3x12", rest: "60s", query: "triceps cable pushdown form" },
+      { name: "Overhead Triceps Extension", sets: "2x12", rest: "60s", query: "overhead triceps extension dumbbell form" },
+      { name: "Cardio: Treadmill Incline Walk", sets: "45 min", rest: "6-10% incline", query: "treadmill incline walk fat loss form" }
+    ]
+  },
+  tuesday: {
+    title: "LOWER BODY A & Cardio",
+    exercises: [
+      { name: "Leg Press", sets: "3x12", rest: "90s", query: "leg press form beginner" },
+      { name: "Dumbbell Romanian Deadlift", sets: "3x10", rest: "90s", query: "dumbbell romanian deadlift form beginner" },
+      { name: "Leg Extension", sets: "3x12", rest: "60s", query: "leg extension machine form" },
+      { name: "Seated Leg Curl", sets: "3x12", rest: "60s", query: "seated leg curl machine form" },
+      { name: "Standing Calf Raise", sets: "3x15", rest: "60s", query: "standing calf raise form" },
+      { name: "Plank", sets: "3x30 sec", rest: "45s", query: "plank proper form beginner" },
+      { name: "Cardio: Stationary Bike", sets: "45 min", rest: "Easy-Moderate", query: "stationary bike proper posture beginner" }
+    ]
+  },
+  wednesday: {
+    title: "UPPER BODY B (Back, Chest, Biceps, Forearms & Cardio)",
+    exercises: [
+      { name: "Incline Dumbbell Press", sets: "3x10", rest: "90s", query: "incline dumbbell press form beginner" },
+      { name: "Flat Dumbbell Bench Press", sets: "3x10", rest: "90s", query: "flat dumbbell bench press form beginner" },
+      { name: "Cable Chest Fly", sets: "3x12", rest: "60s", query: "cable chest fly form" },
+      { name: "Seated Cable Row", sets: "3x12", rest: "90s", query: "seated cable row form beginner" },
+      { name: "Machine Shoulder Press", sets: "3x10", rest: "90s", query: "machine shoulder press form" },
+      { name: "Face Pull", sets: "3x15", rest: "60s", query: "cable face pull form" },
+      { name: "Dumbbell Bicep Curl", sets: "3x12", rest: "60s", query: "dumbbell bicep curl form" },
+      { name: "Hammer Curl", sets: "2x12", rest: "60s", query: "hammer curl form" },
+      { name: "Dumbbell Wrist Curl", sets: "3x15", rest: "45s", query: "dumbbell wrist curl proper form" },
+      { name: "Reverse EZ-Bar Curl", sets: "3x12", rest: "60s", query: "reverse ez bar curl forearm form" },
+      { name: "Cardio: Elliptical", sets: "45 min", rest: "Steady Pace", query: "elliptical machine proper form beginner" }
+    ]
+  },
+  thursday: {
+    title: "LOWER BODY B & Cardio",
+    exercises: [
+      { name: "Goblet Squat", sets: "3x12", rest: "90s", query: "goblet squat form beginner" },
+      { name: "Hip Thrust", sets: "3x10", rest: "90s", query: "hip thrust form beginner" },
+      { name: "Walking Lunges", sets: "3x10 per leg", rest: "90s", query: "dumbbell walking lunge form" },
+      { name: "Seated Calf Raise", sets: "3x15", rest: "60s", query: "seated calf raise form" },
+      { name: "Cable Crunch", sets: "3x15", rest: "60s", query: "cable crunch form" },
+      { name: "Cardio: Stationary Bike", sets: "45 min", rest: "Easy Recovery", query: "stationary bike low impact workout" }
+    ]
+  },
+  friday: {
+    title: "UPPER BODY C (Shoulders, Arms, Forearms & Cardio)",
+    exercises: [
+      { name: "Dumbbell Lateral Raises", sets: "4x15", rest: "60s", query: "dumbbell lateral raise form" },
+      { name: "Seated Dumbbell Shoulder Press", sets: "3x10", rest: "90s", query: "seated dumbbell shoulder press form" },
+      { name: "Rear Delt Fly", sets: "3x15", rest: "60s", query: "rear delt fly form" },
+      { name: "EZ-Bar Curl", sets: "3x12", rest: "60s", query: "ez bar curl form" },
+      { name: "Triceps Rope Pushdown", sets: "3x12", rest: "60s", query: "triceps rope pushdown form" },
+      { name: "Incline Dumbbell Curl", sets: "2x12", rest: "60s", query: "incline dumbbell curl form" },
+      { name: "Push-Ups", sets: "2x10", rest: "60s", query: "push up proper form beginner" },
+      { name: "Reverse Dumbbell Wrist Curl", sets: "3x15", rest: "45s", query: "reverse dumbbell wrist curl form" },
+      { name: "Dead Hang", sets: "3x30 sec", rest: "60s", query: "dead hang bar grip form beginner" },
+      { name: "Cardio: Treadmill Incline Walk", sets: "45 min", rest: "6-10% incline", query: "treadmill incline walk fat loss form" }
+    ]
+  },
+  saturday: {
+    title: "LOWER BODY C & Cardio",
+    exercises: [
+      { name: "Smith Machine Squat", sets: "3x10", rest: "90s", query: "smith machine squat form beginner" },
+      { name: "Lying Leg Curl", sets: "3x12", rest: "60s", query: "lying leg curl form" },
+      { name: "Bulgarian Split Squat", sets: "2x10 per leg", rest: "90s", query: "bulgarian split squat form beginner" },
+      { name: "Standing Calf Raise", sets: "3x15", rest: "60s", query: "standing calf raise form" },
+      { name: "Hanging Knee Raise", sets: "3x12", rest: "60s", query: "hanging knee raise form" },
+      { name: "Cardio: Elliptical", sets: "45 min", rest: "Low Impact", query: "elliptical machine proper form beginner" }
+    ]
+  },
+  sunday: {
+    title: "RECOVERY & CARDIO",
+    recovery: true, // recovery day: plain tip list, no videos or checkboxes
+    tips: [
+      "Cardio: 45 min easy pace on Treadmill, Elliptical, or Stationary Bike (replaces outdoor walk)",
+      "Keep intensity light (Zone 2 — you should be able to hold a conversation)",
+      "Stretch 10 min: hips, hamstrings, shoulders",
+      "Drink plenty of water, sleep 7+ hours",
+      "No heavy lifting today"
+    ]
+  }
+};
