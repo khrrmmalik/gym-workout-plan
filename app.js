@@ -130,8 +130,8 @@
       var meta = document.createElement("div");
       meta.className = "meta";
       meta.textContent = ex.name.indexOf("Cardio:") === 0
-  ? ex.sets + " • " + ex.rest
-  : ex.sets + " • Rest " + ex.rest;
+        ? ex.sets + " • " + ex.rest
+        : ex.sets + " • Rest " + ex.rest;
       info.appendChild(name);
       info.appendChild(meta);
       row.appendChild(label);
