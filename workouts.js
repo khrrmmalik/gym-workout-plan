@@ -44,11 +44,12 @@ const WORKOUTS = {
       { name: "Cardio: Treadmill Walk", sets: "15 min", rest: "4-6% incline", query: "treadmill incline walk form beginner" }
     ]
   },
-  wednesday: {
+ wednesday: {
     title: "UPPER BODY B (Chest, Back, Shoulders, Biceps & Cardio)",
     exercises: [
       { name: "Incline Dumbbell Press", sets: "3x10", rest: "90s", query: "incline dumbbell press form beginner" },
       { name: "Flat Dumbbell Bench Press", sets: "3x10", rest: "90s", query: "flat dumbbell bench press form beginner" },
+      { name: "Barbell Row", sets: "3x10", rest: "90s", query: "barbell bent over row proper form beginner" },
       { name: "Seated Cable Row", sets: "3x12", rest: "90s", query: "seated cable row form beginner" },
       { name: "Machine Shoulder Press", sets: "3x10", rest: "90s", query: "machine shoulder press form" },
       { name: "Cable Chest Fly", sets: "3x12", rest: "60s", query: "cable chest fly form" },
