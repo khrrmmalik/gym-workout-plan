@@ -31,7 +31,7 @@ const WORKOUTS = {
       { name: "Overhead Triceps Extension", sets: "2x12", rest: "60s", query: "overhead triceps extension dumbbell form" },
       { name: "Triceps Cable Pushdown", sets: "3x12", rest: "60s", query: "triceps cable pushdown form" },
       { name: "Cardio: Treadmill Incline Walk", sets: "15 min", rest: "6-10% incline", query: "treadmill incline walk fat loss form" },
-      { name: "Cardio: Elliptical", sets: "15 min", rest: "Steady Pace", query: "elliptical machine proper form beginner" },
+      { name: "Cardio: StairMaster", sets: "15 min", rest: "Steady Pace (Lvl 4-7)", query: "stairmaster proper form beginner fat loss" },
       { name: "Cardio: Stationary Bike", sets: "15 min", rest: "Easy-Moderate", query: "stationary bike proper posture beginner" }
     ]
   },
@@ -75,7 +75,7 @@ const WORKOUTS = {
       { name: "Dumbbell Bicep Curl", sets: "3x12", rest: "60s", query: "dumbbell bicep curl form" },
       { name: "Hammer Curl", sets: "2x12", rest: "60s", query: "hammer curl form" },
       { name: "Cardio: Elliptical", sets: "15 min", rest: "Steady Pace", query: "elliptical machine proper form beginner" },
-      { name: "Cardio: Treadmill Incline Walk", sets: "15 min", rest: "6-10% incline", query: "treadmill incline walk fat loss form" },
+      { name: "Cardio: StairMaster", sets: "15 min", rest: "Steady Pace (Lvl 4-7)", query: "stairmaster proper form beginner fat loss" },
       { name: "Cardio: Stationary Bike", sets: "15 min", rest: "Easy Recovery", query: "stationary bike low impact workout" }
     ]
   },
@@ -117,8 +117,8 @@ const WORKOUTS = {
       { name: "Incline Dumbbell Curl", sets: "2x12", rest: "60s", query: "incline dumbbell curl form" },
       { name: "Triceps Rope Pushdown", sets: "3x12", rest: "60s", query: "triceps rope pushdown form" },
       { name: "Cardio: Treadmill Incline Walk", sets: "15 min", rest: "6-10% incline", query: "treadmill incline walk fat loss form" },
-      { name: "Cardio: Elliptical", sets: "15 min", rest: "Steady Pace", query: "elliptical machine proper form beginner" },
-      { name: "Cardio: Stationary Bike", sets: "15 min", rest: "Easy-Moderate", query: "stationary bike proper posture beginner" }
+      { name: "Cardio: StairMaster", sets: "15 min", rest: "Steady Pace (Lvl 4-7)", query: "stairmaster proper form beginner fat loss" },
+      { name: "Cardio: Elliptical", sets: "15 min", rest: "Steady Pace", query: "elliptical machine proper form beginner" }
     ]
   },
   saturday: {
